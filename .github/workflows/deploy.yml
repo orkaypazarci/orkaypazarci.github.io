@@ -3,7 +3,7 @@ name: Build site
 # GitHub Pages serves orkaypazarci.com from that branch.
 on:
   push:
-    branches: [main, astro-migration]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
