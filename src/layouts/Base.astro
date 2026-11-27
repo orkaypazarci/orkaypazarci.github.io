@@ -1,0 +1,111 @@
+---
+// The frame shared by every page: <head>, top menu, side menu,
+// dark-mode button and the menu/dark-mode script.
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { site, menu } from '../data/site';
+
+interface Props {
+  title: string;                 // browser tab title
+  description?: string;          // <meta name="description">
+  active?: string;               // which menu item is highlighted
+  logoLink?: boolean;            // logo in the top bar links to the home page
+  viewportFit?: boolean;
+  lockScroll?: 'none' | 'y' | 'xy'; // stop page scrolling while the side menu is open
+}
+const { title, description, active, logoLink = true, viewportFit = true, lockScroll = 'none' } = Astro.props;
+
+// theme (dark/light) — runs before the page is drawn
+const themeScript = "(function(){var p=new URLSearchParams(window.location.search),t=p.get('theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('theme','dark')}catch(e){}}else if(t==='light'){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('theme','light')}catch(e){}}else{try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}}try{var c=window.location.pathname.replace(/\\/index\\.html$/,'/').replace(/\\.html$/,'');history.replaceState(null,'',c)}catch(e){}})()";
+// side menu + dark-mode button
+const panelScripts = {
+  none: "    /* ── Side Panel ── */\n    const btn = document.getElementById('hamburgerBtn');\n    const panel = document.getElementById('sidePanel');\n    const overlay = document.getElementById('overlay');\n\n    function openPanel() {\n      panel.classList.add('open');\n      overlay.classList.add('active');\n      btn.classList.add('open');\n    }\n    function closePanel() {\n      panel.classList.remove('open');\n      overlay.classList.remove('active');\n      btn.classList.remove('open');\n    }\n\n    btn.addEventListener('click', () =>\n      panel.classList.contains('open') ? closePanel() : openPanel()\n    );\n    overlay.addEventListener('click', closePanel);\n    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });\n\n    /* ── Theme Toggle ── */\n    const toggle = document.getElementById('themeToggle');\n\n    function isDarkNow() {\n      return document.documentElement.getAttribute('data-theme') === 'dark';\n    }\n\n    toggle.addEventListener('click', () => {\n      if (isDarkNow()) {\n        document.documentElement.removeAttribute('data-theme');\n        try { localStorage.setItem('theme', 'light'); } catch (e) { }\n      } else {\n        document.documentElement.setAttribute('data-theme', 'dark');\n        try { localStorage.setItem('theme', 'dark'); } catch (e) { }\n      }\n    });\n  ",
+  y: "    /* ── Side Panel ── */\n    const btn = document.getElementById('hamburgerBtn');\n    const panel = document.getElementById('sidePanel');\n    const overlay = document.getElementById('overlay');\n\n    function openPanel() {\n      panel.classList.add('open');\n      overlay.classList.add('active');\n      btn.classList.add('open');\n      document.body.style.overflow = 'hidden';\n    }\n    function closePanel() {\n      panel.classList.remove('open');\n      overlay.classList.remove('active');\n      btn.classList.remove('open');\n      document.body.style.overflow = '';\n    }\n\n    btn.addEventListener('click', () =>\n      panel.classList.contains('open') ? closePanel() : openPanel()\n    );\n    overlay.addEventListener('click', closePanel);\n    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });\n\n    /* ── Theme Toggle ── */\n    const toggle = document.getElementById('themeToggle');\n\n    function isDarkNow() {\n      return document.documentElement.getAttribute('data-theme') === 'dark';\n    }\n\n    toggle.addEventListener('click', () => {\n      if (isDarkNow()) {\n        document.documentElement.removeAttribute('data-theme');\n        try { localStorage.setItem('theme', 'light'); } catch (e) { }\n      } else {\n        document.documentElement.setAttribute('data-theme', 'dark');\n        try { localStorage.setItem('theme', 'dark'); } catch (e) { }\n      }\n    });\n  ",
+  xy: "    /* ── Side Panel ── */\n    const btn = document.getElementById('hamburgerBtn');\n    const panel = document.getElementById('sidePanel');\n    const overlay = document.getElementById('overlay');\n    function openPanel() { panel.classList.add('open'); overlay.classList.add('active'); btn.classList.add('open'); document.body.style.overflow = 'hidden'; document.body.style.overflowX = 'hidden'; }\n    function closePanel() { panel.classList.remove('open'); overlay.classList.remove('active'); btn.classList.remove('open'); document.body.style.overflow = ''; document.body.style.overflowX = ''; }\n\n    btn.addEventListener('click', () =>\n      panel.classList.contains('open') ? closePanel() : openPanel()\n    );\n    overlay.addEventListener('click', closePanel);\n    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });\n\n    /* ── Theme Toggle ── */\n    const toggle = document.getElementById('themeToggle');\n\n    function isDarkNow() {\n      return document.documentElement.getAttribute('data-theme') === 'dark';\n    }\n\n    toggle.addEventListener('click', () => {\n      if (isDarkNow()) {\n        document.documentElement.removeAttribute('data-theme');\n        try { localStorage.setItem('theme', 'light'); } catch (e) { }\n      } else {\n        document.documentElement.setAttribute('data-theme', 'dark');\n        try { localStorage.setItem('theme', 'dark'); } catch (e) { }\n      }\n    });\n  ",
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content={viewportFit ? 'width=device-width, initial-scale=1.0, viewport-fit=cover' : 'width=device-width, initial-scale=1.0'} />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <slot name="head-top" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <slot name="head" />
+  <script is:inline set:html={themeScript}></script>
+</head>
+
+<body>
+
+  <div class="overlay" id="overlay"></div>
+
+  <nav>
+    {logoLink ? <a href="index.html" class="nav-logo">{site.name}</a> : <div class="nav-logo">{site.name}</div>}
+    <ul class="nav-links">
+      {menu.map((m) => <li><a href={`${m.page}.html`} class={active === m.page ? 'active' : undefined}>{m.label}</a></li>)}
+    </ul>
+  </nav>
+
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="side-panel" id="sidePanel">
+    <div class="sp-name">{site.name}</div>
+    <div class="sp-rule"></div>
+
+    <div class="sp-nav">
+      {menu.map((m) => <a href={`${m.page}.html`} class={active === m.page ? 'active' : undefined}>{m.label}</a>)}
+    </div>
+
+    <div class="sp-label">About</div>
+    <div class="sp-block">{site.about}</div>
+
+    <div class="sp-label">Education</div>
+    <div class="sp-block">
+      {site.education.map((line, i) => <>{i > 0 && <br>}{line}</>)}
+    </div>
+
+    <div class="sp-label">Contact</div>
+    <div class="sp-block last">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+
+    <div class="sp-social">
+      <a href={site.social.soundcloud} target="_blank" rel="noopener" aria-label="SoundCloud"><Icon name="soundcloud" /></a>
+      <a href={site.social.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>
+      <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
+    </div>
+  </div>
+
+  <slot />
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24">
+        <path
+          d="M21.752 15.002A9.718 9.718 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
+
+  <script is:inline set:html={panelScripts[lockScroll]}></script>
+  <slot name="scripts" />
+</body>
+
+</html>

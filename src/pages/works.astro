@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/works.css';
+import { year } from '../data/site';
+import { works } from '../data/works';
+const linkLabel = { soundcloud: 'SoundCloud', youtube: 'YouTube' };
+---
+<Base title="Works — Orkay Pazarcı" description="Works of Orkay Pazarcı — Istanbul-based composer bridging Eastern and Western traditions." active="works" lockScroll="xy">
+
+  <main class="works-page">
+    <h1 class="works-title">Works</h1>
+    <div class="works-rule"></div>
+
+    <div class="works-list">
+      {works.map((w) => (
+        <div class="work-entry">
+          <div class="work-header">
+            <div class="work-name" set:html={w.title} />
+            <div class="work-instrumentation" set:html={w.instrumentation} />
+          </div>
+          {w.year && <div class="work-date">{w.year}</div>}
+          {w.performedBy && (
+            <div class="work-performances">
+              {w.performedBy.map((g, i) => (
+                <>
+                  <div class="work-performer-name" style={i > 0 ? 'margin-top: 8px;' : undefined}>Performed by {g.by}</div>
+                  {g.performances.map((p) => <div class="work-performance-item">{p}</div>)}
+                </>
+              ))}
+            </div>
+          )}
+          {w.links && (
+            <div class="work-links">
+              {w.links.map((l) => (
+                <a class="work-link" href={l.url} target="_blank" rel="noopener">
+                  <Icon name={l.type} />
+                  {linkLabel[l.type]}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="works-footer">
+      <span>© {year} Orkay Pazarcı</span>
+    </div>
+  </main>
+</Base>

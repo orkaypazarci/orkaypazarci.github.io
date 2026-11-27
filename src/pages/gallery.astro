@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/gallery.css';
+import { year } from '../data/site';
+---
+<Base title="Orkay Pazarcı — Composer" active="gallery" logoLink={false} viewportFit={false} lockScroll="y">
+
+    <section class="hero" style="flex-direction: column; align-items: flex-start; padding: 0 44px;">
+    <h1 style="font-family: 'NewParisHeadline', Georgia, serif; font-weight: 400; font-size: 3rem; letter-spacing: .1em; color: var(--accent); margin-bottom: 20px; animation: rise .72s cubic-bezier(.4, 0, .2, 1) both;">Coming Soon...</h1>
+    <p style="font-family: 'NewParisSkyline', Georgia, serif; font-size: 1.1rem; letter-spacing: .15em; text-transform: uppercase; color: var(--dim); animation: rise .8s .4s both;">This page is currently under development.</p>
+
+    <div class="bottom-left">
+      <div class="bl-copy">© {year} Orkay Pazarcı</div>
+    </div>
+  </section>
+</Base>

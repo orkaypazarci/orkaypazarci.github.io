@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/contact.css';
+import { year } from '../data/site';
+
+const mailerLite = "\n    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])\n    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,\n    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})\n    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');\n    ml('account', '2225538');\n  ";
+const formScript = "\n    /* ── Form validation ── */\n    document.getElementById('contactForm').addEventListener('submit', function (e) {\n      e.preventDefault();\n      const name = document.getElementById('cf-name');\n      const email = document.getElementById('cf-email');\n      const message = document.getElementById('cf-message');\n      const errorEl = document.getElementById('formError');\n\n      errorEl.textContent = '';\n\n      if (!name.value.trim()) {\n        errorEl.textContent = 'Please enter your name.';\n        name.focus();\n        return;\n      }\n      if (!email.value.trim() || !email.value.includes('@')) {\n        errorEl.textContent = 'Please enter a valid email address.';\n        email.focus();\n        return;\n      }\n      if (!message.value.trim()) {\n        errorEl.textContent = 'Please write a message.';\n        message.focus();\n        return;\n      }\n\n      /* ── Formspree submission ── */\n      const btn = this.querySelector('.form-submit');\n      btn.disabled = true;\n      btn.textContent = 'Sending…';\n\n      /* Set dynamic subject line */\n      const subjectEl = document.getElementById('cf-subject');\n      const subjectLabel = subjectEl.value || 'General Inquiry';\n      const hiddenSubject = this.querySelector('input[name=\"_subject\"]');\n      if (hiddenSubject) hiddenSubject.value = 'Contact — ' + subjectLabel;\n\n      fetch('https://formspree.io/f/xqegayzz', {\n        method: 'POST',\n        headers: { 'Accept': 'application/json' },\n        body: new FormData(this)\n      })\n      .then(res => {\n        if (res.ok) {\n          errorEl.style.color = 'var(--dim)';\n          errorEl.textContent = 'Message sent. Thank you for reaching out.';\n          this.reset();\n        } else {\n          return res.json().then(data => {\n            errorEl.style.color = 'var(--accent)';\n            errorEl.textContent = data.error || 'Something went wrong. Please try again.';\n          });\n        }\n      })\n      .catch(() => {\n        errorEl.style.color = 'var(--accent)';\n        errorEl.textContent = 'Network error. Please try again.';\n      })\n      .finally(() => {\n        btn.disabled = false;\n        btn.textContent = 'Submit';\n      });\n    });\n\n    /* ── Subscribe → MailerLite bridge ── */\n    document.getElementById('subBtn').addEventListener('click', () => {\n      const input    = document.getElementById('sub-email');\n      const feedback = document.getElementById('subFeedback');\n      const email    = input.value.trim();\n\n      feedback.textContent = '';\n      feedback.style.color = '';\n\n      if (!email || !email.includes('@')) {\n        input.focus();\n        feedback.textContent = 'Please enter a valid email address.';\n        feedback.style.color = 'var(--accent)';\n        return;\n      }\n\n      /* Find the hidden MailerLite email field and submit button */\n      const mlForm    = document.querySelector('[aria-hidden=\"true\"] .ml-embedded');\n      const mlInput   = mlForm && mlForm.querySelector('input[type=\"email\"]');\n      const mlSubmit  = mlForm && mlForm.querySelector('button[type=\"submit\"], .ml-form-embedSubmit button');\n\n      if (mlInput && mlSubmit) {\n        /* Populate the ML input and fire native events so MailerLite validates */\n        mlInput.value = email;\n        mlInput.dispatchEvent(new Event('input', { bubbles: true }));\n        mlInput.dispatchEvent(new Event('change', { bubbles: true }));\n        mlSubmit.click();\n\n        /* Show confirmation in our own UI */\n        input.value = '';\n        feedback.textContent = 'Thank you for subscribing!';\n        feedback.style.color = 'var(--dim)';\n      } else {\n        /* MailerLite script not yet ready — fallback */\n        feedback.textContent = 'Something went wrong. Please try again in a moment.';\n        feedback.style.color = 'var(--accent)';\n      }\n    });\n  ";
+---
+<Base title="Contact — Orkay Pazarcı" description="Contact Orkay Pazarcı — Istanbul-based composer. Score inquiries, press, hire and newsletter." active="contact">
+  <Fragment slot="head">
+  <!-- MailerLite Universal -->
+  <script is:inline set:html={mailerLite}></script>
+  <!-- End MailerLite Universal -->
+  </Fragment>
+
+    <main class="contact-page">
+
+    <h1 class="contact-title">Contact</h1>
+    <div class="contact-rule"></div>
+
+
+    <!-- ① HIRE FORM -->
+    <section class="contact-section">
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cf-name">Name <span class="req">(required)</span></label>
+            <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="cf-email">Email <span class="req">(required)</span></label>
+            <input type="email" id="cf-email" name="email" placeholder="your@email.com" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cf-subject">Subject</label>
+          <select id="cf-subject" name="subject">
+            <option value="" disabled selected>Select a subject</option>
+            <option value="Commission / New Work">Commission / New Work</option>
+            <option value="Performance Rights">Performance Rights</option>
+            <option value="Score / Recording">Score / Recording</option>
+            <option value="Press &amp; Media">Press &amp; Media</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cf-message">Message <span class="req">(required)</span></label>
+          <textarea id="cf-message" name="message" placeholder="Write your message here…" required></textarea>
+        </div>
+
+        <div class="form-error" id="formError"></div>
+
+        <!-- Honeypot: invisible to humans, bots fill it → Formspree rejects automatically -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+        <!-- Custom subject line in the notification email -->
+        <input type="hidden" name="_subject" value="New message from orkay pazarci site" />
+
+        <button type="submit" class="form-submit">Submit</button>
+      </form>
+    </section>
+
+
+    <!-- ② SUBSCRIBE -->
+    <section class="contact-section">
+      <div class="section-divider"></div>
+
+      <p class="subscribe-desc">Sign up with your email address to receive news and updates.</p>
+      <div class="subscribe-row">
+        <input class="subscribe-input" type="email" id="sub-email" placeholder="Enter your email here" autocomplete="email" />
+        <button class="subscribe-btn" type="button" id="subBtn">Subscribe &rarr;</button>
+      </div>
+      <p class="sub-feedback" id="subFeedback"></p>
+
+      <!-- MailerLite embedded form — hidden, used only for submission -->
+      <div style="position:absolute;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;" aria-hidden="true">
+        <div class="ml-embedded" data-form="39mw63"></div>
+      </div>
+    </section>
+
+
+    <!-- ③ CONTACT INFO -->
+    <section class="contact-section" style="margin-bottom: 0;">
+      <div class="section-divider"></div>
+
+      <div class="contact-box-col">
+        <a class="contact-box-email" href="mailto:info@orkaypazarci.com">
+          info@orkaypazarci.com
+        </a>
+        <div class="contact-socials-row">
+          <a class="contact-box-social" href="https://soundcloud.com/orkaypazarci" target="_blank" rel="noopener">SoundCloud</a>
+          <a class="contact-box-social" href="https://www.youtube.com/@orkaypazarci" target="_blank" rel="noopener">YouTube</a>
+          <a class="contact-box-social" href="https://www.instagram.com/orkaypazarci/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="contact-footer">
+      <span>© {year} Orkay Pazarcı</span>
+    </div>
+
+  </main>
+
+
+  <!-- ── THEME TOGGLE ── -->
+
+  <Fragment slot="scripts"><script is:inline set:html={formScript}></script></Fragment>
+</Base>

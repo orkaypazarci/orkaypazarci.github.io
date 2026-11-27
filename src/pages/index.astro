@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import { year } from '../data/site';
+---
+<Base title="Orkay Pazarcı — Composer" active="index" logoLink={false} viewportFit={false} lockScroll="y">
+  <meta slot="head-top" name="google-site-verification" content="Ac30sMbplEBOwHxgI1hAw2LZAeW8578PDdX5lHsCVIw" />
+
+    <section class="hero">
+    <div class="frame-wrap">
+      <div class="frame">
+        <img src="assets/images/photo.jpg" alt="Orkay Pazarcı">
+      </div>
+    </div>
+
+    <div class="bottom-left">
+      <div class="bl-tag">Composer · Istanbul</div>
+      <div class="bl-copy">© {year} Orkay Pazarcı</div>
+    </div>
+
+    <div class="scroll-line"><span></span></div>
+  </section>
+</Base>

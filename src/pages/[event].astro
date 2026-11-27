@@ -1,0 +1,80 @@
+---
+// One page per event — content comes from src/data/events.ts
+import Base from '../layouts/Base.astro';
+import '../styles/event.css';
+import { year } from '../data/site';
+import { events } from '../data/events';
+
+export function getStaticPaths() {
+  return events.map((e) => ({ params: { event: e.slug }, props: { e } }));
+}
+const { e } = Astro.props;
+const p = e.page;
+const h3 = (mb: number) => `font-size: 1.4rem; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: ${mb}px; letter-spacing: 0.15em;`;
+const nameStyle = 'color: var(--text); font-weight: normal;';
+---
+<Base title={`${p.tabTitle} — Orkay Pazarcı`} description={p.description} active="events">
+
+  <main class="events-page">
+    <div style="margin-bottom: 30px;">
+      <a href="events.html" style="font-family: 'NewParisSkyline', Georgia, serif; font-size: 0.85rem; letter-spacing: .15em; text-transform: uppercase; color: var(--dim); text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid var(--border); transition: border-color 0.3s; transition: color 0.3s;" onmouseover="this.style.color='var(--accent)'; this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--dim)'; this.style.borderColor='var(--border)';">&larr; Back to Events</a>
+    </div>
+
+    <h1 class="events-title" style="font-size: 2.2rem; line-height: 1.3; margin-bottom: 24px;">{p.title}</h1>
+    <div class="events-rule"></div>
+
+    <div class="event-meta" style="margin-bottom: 44px; font-size: 0.95rem;">
+      <span>{p.date}</span>
+      <span>{p.time}</span>
+      <span>{p.venue}</span>
+    </div>
+
+    {(p.about || p.note) && (
+      <div class="event-desc" style="margin-bottom: 54px; font-size: 1rem; line-height: 1.8;">
+        {p.about?.map((t) => <p style="margin-bottom: 24px;">{t}</p>)}
+        {p.note && <p style="font-style: italic; color: var(--accent);">{p.note}</p>}
+      </div>
+    )}
+
+    {p.program && (
+      <>
+        <h3 class="events-title" style={h3(28)}>PROGRAM</h3>
+        <div class="works-list" style="margin-bottom: 54px; padding-top: 10px;">
+          {p.program.map((w) => (
+            <div class="work-entry">
+              <div class="work-composer" style="font-family: 'NewParisText', Georgia, serif; font-size: .88rem; color: var(--text); margin-bottom: 4px;">{w.composer}</div>
+              <div class="work-header">
+                <div class="work-name" lang={w.lang} set:html={w.title} />
+                {w.instrumentation !== undefined && <div class="work-instrumentation">{w.instrumentation}</div>}
+              </div>
+              {w.movements && (
+                <div class="work-details" style="padding-left: 16px; margin-top: 4px; margin-bottom: 6px;">
+                  {w.movements.map((m, i) => <>{i > 0 && <br>}· {m}</>)}
+                </div>
+              )}
+              <div class="work-date">{w.year}</div>
+              {w.performers && (
+                <div class="work-performers event-desc" style="line-height: 1.8; font-size: .85rem; margin-top: 10px;">
+                  {w.performers.map(([name, role], i) => <>{i > 0 && <br>}<strong style={nameStyle}>{name}</strong>{role && `, ${role}`}</>)}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+
+    {p.ensembles?.map((ens) => (
+      <>
+        <h3 class="events-title" style={h3(24)}>{ens.name}</h3>
+        <div class="event-desc" style="line-height: 2;">
+          <p>{ens.members.map(([name, role], i) => <>{i > 0 && <br>}<strong style={nameStyle}>{name}</strong>, {role}</>)}</p>
+        </div>
+      </>
+    ))}
+
+    <div class="events-footer" style="margin-top: 100px;">
+      <span>© {year} Orkay Pazarcı</span>
+    </div>
+  </main>
+</Base>

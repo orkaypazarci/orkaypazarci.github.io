@@ -1,0 +1,710 @@
+/* Styles for contact */
+
+/* ── TOKENS ── */
+:root {
+  --bg: #ede5d8;
+  --bg2: #e4dace;
+  --text: #18140e;
+  --dim: #7a6e60;
+  --accent: #9a6d3e;
+  --border: rgba(154, 109, 62, .2);
+  --nav-h: 80px;
+  --grain-blend: multiply;
+  --grain-opacity: .042;
+  --nav-gradient: linear-gradient(180deg, var(--bg) 60%, transparent);
+}
+
+[data-theme="dark"] {
+  --bg: #0e0e0e;
+  --bg2: #161616;
+  --text: #e8e4df;
+  --dim: #b5b0a8;
+  --accent: #c8a46e;
+  --border: rgba(200, 164, 110, .18);
+  --grain-blend: overlay;
+  --grain-opacity: .035;
+  --nav-gradient: linear-gradient(180deg, var(--bg) 60%, transparent);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'NewParisSkyline', Georgia, serif;
+  font-weight: 400;
+  min-height: 100vh;
+  transition: background .4s, color .4s;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  column-gap: 28px;
+  align-items: center;
+  padding: 0 44px;
+  height: var(--nav-h);
+  pointer-events: none;
+  background: var(--nav-gradient);
+}
+
+.nav-logo {
+  pointer-events: auto;
+  font-family: 'NewParisHeadline', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+  justify-self: start;
+  text-decoration: none;
+  transition: color .3s;
+}
+
+/* ── CONTACT PAGE LAYOUT ── */
+.contact-page {
+  max-width: 720px;
+  padding: calc(var(--nav-h) + 64px) 44px 120px;
+}
+
+.contact-title {
+  font-family: 'NewParisHeadline', Georgia, serif;
+  font-weight: 400;
+  font-size: 2.8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 14px;
+  animation: rise .72s cubic-bezier(.4, 0, .2, 1) both;
+}
+
+.contact-rule {
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+  margin-bottom: 56px;
+  animation: rise .72s .12s cubic-bezier(.4, 0, .2, 1) both;
+}
+
+/* ── SECTION ── */
+.contact-section {
+  margin-bottom: 64px;
+  animation: rise .72s .22s cubic-bezier(.4, 0, .2, 1) both;
+}
+
+.contact-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.section-label {
+  font-family: 'NewParisSkyline', Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 28px;
+}
+
+/* ── CONTACT INFO ── */
+.info-email-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.info-email-label {
+  font-family: 'NewParisSkyline', Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  flex-shrink: 0;
+}
+
+.info-email-link {
+  font-family: 'NewParisText', Georgia, serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color .22s, color .22s;
+}
+
+.info-email-link:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* ── CONTACT BOXES (bottom) ── */
+.contact-box-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-box-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 12px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--dim);
+  font-family: 'NewParisText', Georgia, serif;
+  font-weight: 300;
+  font-size: 0.92rem;
+  transition: border-color .22s, color .22s;
+  text-align: center;
+}
+
+.contact-box-email:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.contact-socials-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.contact-box-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--dim);
+  font-family: 'NewParisSkyline', Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: border-color .22s, color .22s;
+  text-align: center;
+}
+
+.contact-box-social:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── FORM ── */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-family: 'NewParisSkyline', Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: 'NewParisText', Georgia, serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .22s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-group select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a6e60' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+
+[data-theme="dark"] .form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b5b0a8' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.form-group select option {
+  background: var(--bg2);
+  color: var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--dim);
+  opacity: .45;
+}
+
+.form-group textarea {
+  resize: none;
+  height: 120px;
+  line-height: 1.7;
+}
+
+.form-submit {
+  margin-top: 8px;
+  align-self: flex-start;
+  font-family: 'NewParisSkyline', Georgia, serif;
+  font-size: 0.82rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: background .24s, color .24s, border-color .24s;
+}
+
+.form-submit:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* ── SUBSCRIBE ── */
+.subscribe-desc {
+  font-family: 'NewParisText', Georgia, serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--dim);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.subscribe-row {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  transition: border-color .22s;
+}
+
+.subscribe-row:focus-within {
+  border-bottom-color: var(--accent);
+}
+
+.subscribe-input {
+  flex: 1;
+  font-family: 'NewParisText', Georgia, serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 10px 0;
+}
+
+.subscribe-input::placeholder {
+  color: var(--dim);
+  opacity: .6;
+}
+
+.subscribe-btn {
+  font-family: 'NewParisSkyline', Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px 0 10px 18px;
+  transition: color .22s;
+  white-space: nowrap;
+}
+
+.subscribe-btn:hover {
+  color: var(--text);
+}
+
+.sub-feedback {
+  font-family: 'NewParisText', Georgia, serif;
+  font-weight: 300;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  min-height: 1.2em;
+}
+
+/* ── MAILERLITE OVERRIDES ── */
+
+.ml-wrapper .ml-form-embedWrapper {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.ml-wrapper .ml-form-embedBody {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.ml-wrapper .ml-form-embedContent {
+  margin: 0 0 12px !important;
+}
+
+.ml-wrapper .ml-form-embedContent h4 {
+  font-family: 'NewParisSkyline', Georgia, serif !important;
+  font-size: 0.78rem !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  color: var(--dim) !important;
+  font-weight: 400 !important;
+  margin: 0 0 6px !important;
+}
+
+.ml-wrapper .ml-form-embedContent p {
+  font-family: 'NewParisText', Georgia, serif !important;
+  font-weight: 300 !important;
+  font-size: 0.92rem !important;
+  color: var(--dim) !important;
+  line-height: 1.7 !important;
+  margin: 0 !important;
+}
+
+.ml-wrapper .ml-form-fieldRow {
+  padding: 0 !important;
+}
+
+.ml-wrapper .ml-field-group {
+  padding: 0 !important;
+}
+
+.ml-wrapper .ml-form-fieldRow input[type="email"],
+.ml-wrapper .ml-form-fieldRow input[type="text"] {
+  font-family: 'NewParisText', Georgia, serif !important;
+  font-weight: 300 !important;
+  font-size: 0.95rem !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  padding: 10px 12px !important;
+  width: 100% !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: border-color .22s !important;
+}
+
+.ml-wrapper .ml-form-fieldRow input[type="email"]:focus,
+.ml-wrapper .ml-form-fieldRow input[type="text"]:focus {
+  border-color: var(--accent) !important;
+}
+
+.ml-wrapper .ml-form-fieldRow input::placeholder {
+  color: var(--dim) !important;
+  opacity: .55 !important;
+}
+
+.ml-wrapper .ml-form-embedSubmit button {
+  font-family: 'NewParisSkyline', Georgia, serif !important;
+  font-size: 0.78rem !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  color: var(--bg) !important;
+  background: var(--accent) !important;
+  border: 1px solid var(--accent) !important;
+  border-radius: 0 !important;
+  padding: 12px 32px !important;
+  cursor: pointer !important;
+  transition: background .24s, color .24s, border-color .24s !important;
+  box-shadow: none !important;
+  width: auto !important;
+}
+
+.ml-wrapper .ml-form-embedSubmit button:hover {
+  background: transparent !important;
+  color: var(--accent) !important;
+}
+
+.ml-wrapper .ml-form-successBody {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.ml-wrapper .ml-form-successBody p {
+  font-family: 'NewParisText', Georgia, serif !important;
+  font-weight: 300 !important;
+  font-size: 0.95rem !important;
+  color: var(--dim) !important;
+}
+
+.req {
+  font-family: 'NewParisText', Georgia, serif;
+  font-weight: 300;
+  font-size: 0.72rem;
+  color: var(--dim);
+  opacity: .6;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.form-error {
+  font-family: 'NewParisText', Georgia, serif;
+  font-weight: 300;
+  font-size: 0.85rem;
+  color: var(--accent);
+  min-height: 1.2em;
+  margin-top: -4px;
+}
+
+/* ── FOOTER ── */
+.contact-footer {
+  margin-top: 100px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  animation: rise .72s .32s cubic-bezier(.4, 0, .2, 1) both;
+}
+
+.contact-footer span {
+  font-family: 'NewParisSkyline', Georgia, serif;
+  font-size: 0.74rem;
+  letter-spacing: .1em;
+  color: var(--dim);
+  opacity: .55;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width:768px) {
+  :root {
+    --nav-h: 64px;
+  }
+
+  nav {
+    padding: 0 24px;
+    column-gap: 16px;
+  }
+
+  .nav-logo {
+    font-size: 1.15rem;
+    letter-spacing: .1em;
+  }
+
+  .hamburger {
+    right: 24px;
+    padding: 10px 8px;
+  }
+
+  .hamburger span {
+    width: 20px;
+  }
+
+  .side-panel {
+    width: min(355px, 85vw);
+    padding: 80px 36px 44px;
+  }
+
+  .sp-name {
+    font-size: 1.12rem;
+    margin-bottom: 18px;
+  }
+
+  .sp-block {
+    font-size: .98rem;
+  }
+
+  .contact-page {
+    padding: calc(var(--nav-h) + 48px) 24px 80px;
+  }
+
+  .contact-title {
+    font-size: 2.2rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width:480px) {
+  :root {
+    --nav-h: 56px;
+  }
+
+  nav {
+    padding: 0 18px;
+    column-gap: 10px;
+  }
+
+  .nav-logo {
+    font-size: 1rem;
+    letter-spacing: .08em;
+  }
+
+  .hamburger {
+    right: 18px;
+    padding: 12px 10px;
+  }
+
+  .side-panel {
+    width: 100vw;
+    padding: 70px 24px 32px;
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+
+  .sp-name {
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+  }
+
+  .sp-rule {
+    margin-bottom: 20px;
+  }
+
+  .sp-label {
+    font-size: .78rem;
+  }
+
+  .sp-block {
+    font-size: .92rem;
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  .sp-social {
+    gap: 22px;
+    padding-top: 22px;
+  }
+
+  .sp-social svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .contact-page {
+    padding: calc(var(--nav-h) + 36px) 18px 64px;
+  }
+
+  .contact-title {
+    font-size: 1.8rem;
+    letter-spacing: .06em;
+  }
+
+  .contact-rule {
+    width: 26px;
+    margin-bottom: 36px;
+  }
+
+  .info-name {
+    font-size: 1.3rem;
+  }
+
+  .form-submit {
+    width: 100%;
+    text-align: center;
+  }
+
+  .social-row {
+    gap: 12px;
+  }
+
+  .theme-toggle {
+    bottom: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .theme-toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width:360px) {
+  nav {
+    padding: 0 14px;
+  }
+
+  .nav-logo {
+    font-size: .9rem;
+  }
+
+  .hamburger {
+    right: 14px;
+  }
+
+  .side-panel {
+    padding: 64px 20px 28px;
+  }
+
+  .sp-name {
+    font-size: 1rem;
+  }
+
+  .contact-page {
+    padding: calc(var(--nav-h) + 28px) 14px 52px;
+  }
+
+  .contact-title {
+    font-size: 1.55rem;
+  }
+
+  .theme-toggle {
+    bottom: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+  }
+}

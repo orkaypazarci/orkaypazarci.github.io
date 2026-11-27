@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/events.css';
+import { year } from '../data/site';
+import { events } from '../data/events';
+const readMore = "font-family: 'NewParisSkyline', Georgia, serif; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--border); display: inline-block; width: fit-content; padding-bottom: 2px; transition: border-color 0.2s;";
+---
+<Base title="Events — Orkay Pazarcı" description="Events of Orkay Pazarcı — Istanbul-based composer bridging Eastern and Western traditions." active="events">
+
+  <main class="events-page">
+    <h1 class="events-title">Events</h1>
+    <div class="events-rule"></div>
+
+    <div class="events-list">
+      {events.map((e) => (
+        <div class="event-entry">
+          <div class="event-figure">
+            <a href={`${e.slug}.html`}>
+              <img src={`assets/images/${encodeURIComponent(e.card.image)}`} class="event-image" alt="Event cover">
+              <div class="event-date-badge">
+                <div class="ed-slash"></div>
+                <span class="ed-month">{e.card.month}</span>
+                <span class="ed-day">{e.card.day}</span>
+                <span class="ed-time">{e.card.time ?? e.page.time}</span>
+              </div>
+            </a>
+          </div>
+          <div class="event-content">
+            <a href={`${e.slug}.html`} style="text-decoration: none;">
+              <div class="event-name" style="transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">{e.card.title}</div>
+            </a>
+            <div class="event-meta">
+              <span>{e.card.date ?? e.page.date}</span>
+              <span>{e.card.metaTime ?? e.page.time}</span>
+              <span>{e.card.venue ?? e.page.venue}</span>
+            </div>
+            {e.card.summary && (
+              <div class="event-desc" style="display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 22px;">{e.card.summary}</div>
+            )}
+            <a href={`${e.slug}.html`} style={e.card.summary ? readMore : readMore + ' margin-top: 14px;'} onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">Read more &rarr;</a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="events-footer">
+      <span>© {year} Orkay Pazarcı</span>
+    </div>
+  </main>
+</Base>
